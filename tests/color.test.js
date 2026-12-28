@@ -1,0 +1,10 @@
+const assert=require("node:assert/strict"),C=require("../color.js");
+assert.equal(C.normalize(" #AbC "),"#aabbcc");assert.equal(C.normalize("#fff9"),null);
+assert.equal(C.ratio("#000","#fff"),21);assert.equal(C.ratio("#abc","#abc"),1);assert.equal(C.ratio("#fff","#000"),21);
+assert(Math.abs(C.luminance("#ff0000")-.2126)<1e-12);
+assert(C.ratio("#767676","#ffffff")>=4.5);assert(C.ratio("#777777","#ffffff")<4.5);
+assert(C.ratio(C.adjustment("#777","#fff",4.5),"#fff")>=4.5);
+assert.equal(C.adjustment("#000","#777",7),null);
+assert.equal(C.adjustment("#000","#fff",7),"#000000");
+assert(C.css([{name:"foreground",color:"#abc"},{name:"foreground",color:"#def"}],"#000","#fff").includes("--foreground-3: #ddeeff;"));
+console.log("Color logic: PASS");

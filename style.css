@@ -16,3 +16,10 @@
 @media(min-width:1151px), (min-width:351px) and (max-width:790px){.pick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #matrix th:first-child{min-width:65px}
 @media(max-width:790px){.result{order:1}.sample{order:2}}
+/* Mobile form ergonomics: keep fields legible when the on-screen keyboard opens.
+   16px avoids iOS Safari's forced text-input zoom; scroll margins preserve context. */
+@media (max-width: 767px) {
+  html { scroll-padding-block: 64px 20px; }
+  input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="button"]):not([type="submit"]),
+  textarea, select { font-size: 16px !important; scroll-margin-block: 12px; }
+}

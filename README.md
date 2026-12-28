@@ -41,3 +41,6 @@ Built with HTML, CSS, vanilla JavaScript. No external assets.
 ## Interface preview
 
 ![Desktop application preview](screenshots/desktop.png)
+
+## Interface component attribution
+The animated Suggest button adapts [nikk7007's CSS button on Uiverse.io](https://uiverse.io/nikk7007/nasty-wasp-56), under the MIT License. See [third-party notices](THIRD_PARTY_NOTICES.md). Components are embedded locally, no runtime dependency.
